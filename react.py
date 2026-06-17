@@ -10,7 +10,7 @@ load_dotenv(find_dotenv(".env"))
 
 @tool
 def triple(num:float) -> float:
-    """_summary_
+    """A tool which triples a number
 
     Args:
         num (float): a number to triple
@@ -22,4 +22,4 @@ def triple(num:float) -> float:
 
 tools = [TavilySearch(max_results=1), triple]
 
-llm = ChatOllama(model="deepseek-r1:14b", temperature=0).bind_tools(tools)
+llm = ChatOllama(model="lfm2.5:8b", temperature=0).bind_tools(tools)
