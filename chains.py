@@ -18,11 +18,13 @@ load_dotenv(find_dotenv(".env"))
 
 
 # llm = ChatOllama(model="lfm2.5:8b", temperature=0)
+# llm = ChatOllama(model="gpt-oss:20b", temperature=0)
 # llm = ChatOllama(model="nemotron-3-super:cloud", temperature=0)
 # llm = ChatOllama(model="gpt-oss:120b-cloud", temperature=0)
 # llm = ChatOllama(model="gemma4:31b-cloud", temperature=0)
 
 llm = ChatAnthropic(model="claude-haiku-4-5", temperature=0)
+
 parser = JsonOutputToolsParser(return_id=True)
 parser_pydantic = PydanticToolsParser(tools=[AnswerQuestion])
 
@@ -37,8 +39,8 @@ actor_prompt_template = ChatPromptTemplate.from_messages(
             1. {first_instruction}
             2. Reflect and critique your answer. Be severe to maximize improvement.
             3. Recommend search queries to research information and improve your answer.
-            
-            You MUST NOT deviate from the required format.
+            4. Answer the user's question above using the required format. **Be sure it fits the required pydantic model**.
+            5. Only call tools at your disposal.
             """
         ),
         MessagesPlaceholder(variable_name="messages"),

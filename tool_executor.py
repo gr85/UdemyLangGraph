@@ -15,7 +15,10 @@ tavily_tool = TavilySearch(max_results=5)
 
 def run_queries(search_queries: list[str], **kwargs):
     """Run the generated queries."""
-    return tavily_tool.batch([{"query": query} for query in search_queries])
+    try:
+        return tavily_tool.batch([{"query": query} for query in search_queries])
+    except Exception as e:
+        return f"Error executing search query: {str(e)}"
 
 execute_tools = ToolNode(
     [
